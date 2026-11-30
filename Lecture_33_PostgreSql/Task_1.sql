@@ -68,4 +68,5 @@ From books
 Where in_stock = false and published_year < 2015;
 
 Select *
-From books;
+From books
+Where in_stock = false and published_year < 2015;
