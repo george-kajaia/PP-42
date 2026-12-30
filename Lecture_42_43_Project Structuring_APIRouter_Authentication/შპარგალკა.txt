@@ -1,0 +1,33 @@
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+
+pip install fastapi uvicorn
+pip install sqlalchemy
+pip install psycopg2-binary
+pip install asyncpg
+pip install greenlet
+
+pip install alembic
+
+alembic init alembic
+alembic revision --autogenerate -m "initial"
+alembic upgrade head
+
+pip install 'pydantic[email]'
+
+--------------------------------------------------------------
+main.py
+
+alembic.ini
+alembic
+
+core
+models
+schemas
+repositories
+services
+routers
+
+main.py (2)
+
+uvicorn main:app --reload
