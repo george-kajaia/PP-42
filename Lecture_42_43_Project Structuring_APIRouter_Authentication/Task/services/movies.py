@@ -10,9 +10,6 @@ class MovieService:
     async def get_all_movies(self):
         movies = await self.repository.get_all_movies()
 
-        if not movies:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail = 'Movie not found')
-
         return movies
 
 
@@ -39,7 +36,7 @@ class MovieService:
 
 
     async def delete_movie(self, movie_id):
-        movie = await self.repository.get_movie_by_id(movie_id)
+        movie = await self.get_movie_by_id(movie_id)
         await self.repository.delete_movie(movie_id)
 
         return movie

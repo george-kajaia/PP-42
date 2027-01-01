@@ -2,15 +2,14 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.database import get_db
 from schemas import MovieCreateSchema, MovieUpdateSchema
-from repositories import MovieRepository
 from services import MovieService
 
 router = APIRouter(prefix='/movies', tags = ['movies'])
 
 @router.get("/")
 async def get_movies(db: AsyncSession = Depends(get_db)):
-    movie_repo = MovieRepository(db)
-    movies = await movie_repo.get_all_movies()
+    movie_serv = MovieService(db)
+    movies = await movie_serv.get_all_movies()
     
     return movies
 
@@ -25,8 +24,8 @@ async def get_movie(movie_id: int, db: AsyncSession = Depends(get_db)):
 
 @router.post("/")
 async def create_movie(movie: MovieCreateSchema, db: AsyncSession = Depends(get_db)):
-    movie_repo = MovieRepository(db)
-    new_movie = await movie_repo.create_movie(movie.title, movie.director, movie.release_year, movie.duration_minutes, movie.is_deleted)
+    movie_serv = MovieService(db)
+    new_movie = await movie_serv.create_movie(movie.title, movie.director, movie.release_year, movie.duration_minutes, movie.is_deleted)
 
     return new_movie
 

@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import String, Integer, Boolean
-from core.database import Base
+from core import Base
 
 class Movie(Base):
     __tablename__ = "movies"

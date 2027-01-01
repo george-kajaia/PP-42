@@ -1,2 +1,2 @@
-from .movies import MovieCreateSchema
-from .movies import MovieUpdateSchema
+from .movies import MovieCreateSchema, MovieUpdateSchema
+from .users import UserCreateSchema, UserResponseSchema
