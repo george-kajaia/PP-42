@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from core.database import get_db
+from core import get_db
 from sqlalchemy import select
 from models import Order
 from schemas import OrderCreateSchema

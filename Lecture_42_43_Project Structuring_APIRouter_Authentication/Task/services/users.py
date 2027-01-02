@@ -37,7 +37,7 @@ class UserService:
         return new_user
 
 
-    async def delete_user(self, user_id):
+    # async def delete_user(self, user_id):
         user = await self.get_user_by_id(user_id)
         await self.repository.delete_user(user_id)
         

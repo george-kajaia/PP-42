@@ -4,7 +4,7 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
-from core.database import Base
+from core import Base
 import models  # noqa: F401  (registers all tables on Base.metadata)
 
 # this is the Alembic Config object, which provides

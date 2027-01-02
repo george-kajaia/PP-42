@@ -1,7 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase
+from core import settings
 
-DATABASE_URL = "postgresql+asyncpg://postgres:123@localhost:5432/ECommerce"
+DATABASE_URL = settings.database_url
 
 engine = create_async_engine(DATABASE_URL)
 

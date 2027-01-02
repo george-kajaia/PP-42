@@ -15,6 +15,11 @@ alembic upgrade head
 
 pip install 'pydantic[email]'
 
+pip install pydantic-settings
+pip install passlib[bcrypt]
+
+
+pip install python-jose[cryptography]
 --------------------------------------------------------------
 main.py
 
@@ -27,7 +32,20 @@ schemas
 repositories
 services
 routers
-
 main.py (2)
+
+
+
+core\config.py
+core/__init__.py
+.env file
+core\database.py   modify
+.gitignore  // gitignore.io to create the file
+
+
+core\security.py
+schemas\auth.py
+repositories\user_repo.py;  add method: get_user_by_email
+routers\auth.py
 
 uvicorn main:app --reload

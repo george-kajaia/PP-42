@@ -52,7 +52,7 @@ class UserRepository:
     #     return user
 
 
-    async def delete_user(self, user_id: int):
+    # async def delete_user(self, user_id: int):
         user = await self.get_user_by_id(user_id)
         await self.db.delete(user)
         await self.db.commit()

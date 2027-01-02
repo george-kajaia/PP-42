@@ -20,8 +20,16 @@ class UserRepository:
 
         return user
 
-    async def create_user(self, name: str, email:str):
-        user = User(name=name, email = email)
+    async def get_user_by_email(self, email: str):
+        user = select(User).where(User.email == email)
+        result = await self.db.scalars(user)
+
+        user = result.first()
+
+        return user
+
+    async def create_user(self, name: str, email:str, hashed_password: str):
+        user = User(name=name, email = email, hash_password = hashed_password)
         self.db.add(user)
         await self.db.commit()
 
@@ -32,5 +40,4 @@ class UserRepository:
         await self.db.delete(user)
         await self.db.commit()
 
-        return user 
-        # return Nnone
+        return user

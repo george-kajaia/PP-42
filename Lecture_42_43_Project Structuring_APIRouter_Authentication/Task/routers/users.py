@@ -30,9 +30,9 @@ async def create_user(user: UserCreateSchema, db: AsyncSession = Depends(get_db)
     return new_user
 
 
-@router.delete("/{user_id}", response_model=UserResponseSchema)
-async def delete_user(user_id: int, db: AsyncSession = Depends(get_db)):
-    user_serv = UserService(db)
-    user = await user_serv.delete_user(user_id)
+# @router.delete("/{user_id}", response_model=UserResponseSchema)
+# async def delete_user(user_id: int, db: AsyncSession = Depends(get_db)):
+#     user_serv = UserService(db)
+#     user = await user_serv.delete_user(user_id)
 
-    return user
+#     return user
