@@ -19,8 +19,39 @@ pip install pydantic-settings
 pip install passlib[bcrypt]
 
 
-pip install python-jose[cryptography]
---------------------------------------------------------------
+pip install python-jose[cryptography]   /https://randomkeygen.com/
+
+core/config.py
+	class Settings
+		access_token_expire_minutes: int
+		refresh_token_expire_days: int
+		algorithm: str
+
+core/security.py
+	def create_access_token(data: dict)
+	def create_refresh_token(data: dict)
+	def decode_token(token: str)
+
+
+Schema\auth.py
+	class LoginSchema
+	class TokenPairSchema
+	class RefreshTokenSchema
+
+services/auth.py
+	async def login(self, data: LoginSchema)  			# returns access_token and refresh_token
+	async def refresh_token(self, refresh_token: str)  	# returns access_token and refresh_token
+	async def _issue_token(self, user)  				# generates access_token and refresh_token
+	
+routers/auth.py
+	@router.post("/login", response_model=TokenPairSchema, status_code=status.HTTP_200_OK)
+	async def login(data: LoginSchema, db: AsyncSession = Depends(get_db)):
+
+	@router.post("/refresh", response_model=TokenPairSchema, status_code=status.HTTP_200_OK)
+	async def refresh_token(data: RefreshTokenSchema, db: AsyncSession = Depends(get_db)):
+	
+----------------------------------------------------------------------------------------------------------------------------
+
 main.py
 
 alembic.ini
